@@ -1,0 +1,509 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "\u79d1\u6280\u60c5\u62a5",
+    "description": "\u79d1\u6280\u60c5\u62a5\u9879\u76ee\u7684API\u6587\u6863",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/llmChat": {
+      "get": {
+        "summary": "Llmchat",
+        "operationId": "llmChat_llmChat_get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Prompt"
+            },
+            "name": "prompt",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/searchPatents": {
+      "get": {
+        "summary": "Searchpatents",
+        "description": "\u641c\u7d22\u4e13\u5229\u4fe1\u606f\u3002\n\n\u5141\u8bb8\u7528\u6237\u6839\u636e\u591a\u79cd\u6761\u4ef6\uff08\u5982\u5173\u952e\u8bcd\u3001\u4f5c\u8005\u3001\u7ec4\u7ec7\u3001\u65e5\u671f\u8303\u56f4\u3001\u4e13\u5229\u7c7b\u578b\u7b49\uff09\u641c\u7d22\u4e13\u5229\u4fe1\u606f\u3002\n\u5177\u4f53\u7684\u8fd4\u56de\u53c2\u6570\u5efa\u8bae\u6253\u5370\u4e00\u4e0b\u770b\u770b,\u5199\u4e86\u8fd4\u56de\u7ed3\u6784\u4f53\u5c31\u62a5\u9519......\n\u53c2\u6570:\n- `query`: \u5173\u952e\u8bcd\u6a21\u7cca\u641c\u7d22\n- `authors`: \u4f5c\u8005\u540d\u79f0\n- `organizations`: \u7ec4\u7ec7\u540d\u79f0\n- `publication_start_date`: \u51fa\u7248\u8d77\u59cb\u65f6\u95f4 (\u683c\u5f0f: yyyyMMdd)\n- `publication_end_date`: \u51fa\u7248\u622a\u6b62\u65f6\u95f4 (\u683c\u5f0f: yyyyMMdd)\n- `application_start_date`: \u7533\u8bf7\u8d77\u59cb\u65f6\u95f4 (\u683c\u5f0f: yyyyMMdd)\n- `application_end_date`: \u7533\u8bf7\u622a\u6b62\u65f6\u95f4 (\u683c\u5f0f: yyyyMMdd)\n- `application_type`: \u4e13\u5229\u7c7b\u578b\n- `topics`: \u4e13\u5229\u4e3b\u9898\n- `page`: \u9875\u7801 (\u9ed8\u8ba4\u503c: 1)\n- `size`: \u6bcf\u9875\u7ed3\u679c\u6570 (\u9ed8\u8ba4\u503c: 10)\n\n\u8fd4\u56de:\n- `total`: \u641c\u7d22\u7ed3\u679c\u603b\u6570\n- `items`: \u4e13\u5229\u4fe1\u606f\u5217\u8868",
+        "operationId": "searchPatents_searchPatents_get",
+        "parameters": [
+          {
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Query"
+            },
+            "name": "query",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Authors"
+            },
+            "name": "authors",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Organizations"
+            },
+            "name": "organizations",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Publication Start Date"
+            },
+            "name": "publication_start_date",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Publication End Date"
+            },
+            "name": "publication_end_date",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Application Start Date"
+            },
+            "name": "application_start_date",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Application End Date"
+            },
+            "name": "application_end_date",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Application Type"
+            },
+            "name": "application_type",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Topics"
+            },
+            "name": "topics",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "title": "Page",
+              "default": 1
+            },
+            "name": "page",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "title": "Size",
+              "default": 10
+            },
+            "name": "size",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/getPatentById": {
+      "get": {
+        "summary": "Getpatentbyid",
+        "description": "\u901a\u8fc7\u4e13\u5229\u7684\u552f\u4e00\u6807\u8bc6\u7b26 (ID) \u83b7\u53d6\u4e13\u5229\u8be6\u7ec6\u4fe1\u606f\u3002\n\n\u53c2\u6570:\n- `_id`: \u4e13\u5229\u7684\u552f\u4e00\u6807\u8bc6\u7b26\u3002\n\n\u8fd4\u56de:\n- `PatentDetail`: \u4e13\u5229\u7684\u8be6\u7ec6\u4fe1\u606f\uff0c\u5305\u62ec\u6807\u9898\u3001\u7f16\u53f7\u3001\u4f5c\u8005\u3001\u6458\u8981\u3001\u63cf\u8ff0\u7b49\u3002",
+        "operationId": "getPatentById_getPatentById_get",
+        "parameters": [
+          {
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Id"
+            },
+            "name": "Id",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PatentDetail"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/countPatentsInfos": {
+      "get": {
+        "summary": "Countpatentsinfos",
+        "description": "\u7edf\u8ba1\u4e13\u5229\u4fe1\u606f\u7684\u6570\u91cf\u548c\u5206\u5e03\u60c5\u51b5\u3002\n\n\u5141\u8bb8\u7528\u6237\u6839\u636e\u6307\u5b9a\u7684\u67e5\u8be2\u6761\u4ef6\uff08\u5982\u4f5c\u8005\u3001\u7ec4\u7ec7\u3001\u7533\u8bf7\u65e5\u671f\u3001\u51fa\u7248\u65e5\u671f\u3001\u4e13\u5229\u7c7b\u578b\u3001\u6280\u672f\u4e3b\u9898\u7b49\uff09\u6765\u7edf\u8ba1\u4e13\u5229\u7684\u6570\u91cf\u3002\n\n\u53c2\u6570:\n- `query`: \u5173\u952e\u8bcd\u6a21\u7cca\u641c\u7d22\n- `authors`: \u4f5c\u8005\u540d\u79f0\n- `organizations`: \u7ec4\u7ec7\u540d\u79f0\n- `publication_start_date`: \u51fa\u7248\u8d77\u59cb\u65f6\u95f4 (\u683c\u5f0f: yyyyMMdd)\n- `publication_end_date`: \u51fa\u7248\u622a\u6b62\u65f6\u95f4 (\u683c\u5f0f: yyyyMMdd)\n- `application_start_date`: \u7533\u8bf7\u8d77\u59cb\u65f6\u95f4 (\u683c\u5f0f: yyyyMMdd)\n- `application_end_date`: \u7533\u8bf7\u622a\u6b62\u65f6\u95f4 (\u683c\u5f0f: yyyyMMdd)\n- `application_type`: \u4e13\u5229\u7c7b\u578b\n- `topics`: \u4e13\u5229\u4e3b\u9898\n\n\u8fd4\u56de:\n- `AggregationResult`: \u5305\u542b\u4e13\u5229\u7684\u5e74\u5ea6\u5206\u5e03\u3001\u6280\u672f\u4e3b\u9898\u5206\u5e03\u3001\u7533\u8bf7\u7c7b\u578b\u5206\u5e03\u548c\u7ec4\u7ec7\u5206\u5e03\u7684\u7edf\u8ba1\u7ed3\u679c\u3002",
+        "operationId": "countPatentsInfos_countPatentsInfos_get",
+        "parameters": [
+          {
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Query"
+            },
+            "name": "query",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Authors"
+            },
+            "name": "authors",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Organizations"
+            },
+            "name": "organizations",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Publication Start Date"
+            },
+            "name": "publication_start_date",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Publication End Date"
+            },
+            "name": "publication_end_date",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Application Start Date"
+            },
+            "name": "application_start_date",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Application End Date"
+            },
+            "name": "application_end_date",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Application Type"
+            },
+            "name": "application_type",
+            "in": "query"
+          },
+          {
+            "required": false,
+            "schema": {
+              "type": "string",
+              "title": "Topics"
+            },
+            "name": "topics",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CountPatentsInfosResp"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "CountPatentsInfosResp": {
+        "properties": {
+          "yearly_patents": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Yearly Patents"
+          },
+          "topics_count": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Topics Count"
+          },
+          "application_type_count": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Application Type Count"
+          },
+          "organizations_count": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "type": "object",
+            "title": "Organizations Count"
+          }
+        },
+        "type": "object",
+        "required": [
+          "yearly_patents",
+          "topics_count",
+          "application_type_count",
+          "organizations_count"
+        ],
+        "title": "CountPatentsInfosResp"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "PatentDetail": {
+        "properties": {
+          "publication_title": {
+            "type": "string",
+            "title": "Publication Title"
+          },
+          "publication_number": {
+            "type": "string",
+            "title": "Publication Number"
+          },
+          "publication_date": {
+            "type": "string",
+            "title": "Publication Date"
+          },
+          "grant_date": {
+            "type": "string",
+            "title": "Grant Date"
+          },
+          "application_number": {
+            "type": "string",
+            "title": "Application Number"
+          },
+          "application_type": {
+            "type": "string",
+            "title": "Application Type"
+          },
+          "application_date": {
+            "type": "string",
+            "title": "Application Date"
+          },
+          "application_status": {
+            "type": "string",
+            "title": "Application Status"
+          },
+          "authors": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Authors"
+          },
+          "organizations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Organizations"
+          },
+          "cpc_ipc": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Cpc Ipc"
+          },
+          "abstract": {
+            "type": "string",
+            "title": "Abstract"
+          },
+          "descriptions": {
+            "type": "string",
+            "title": "Descriptions"
+          },
+          "claims": {
+            "type": "string",
+            "title": "Claims"
+          },
+          "abstract_zh": {
+            "type": "string",
+            "title": "Abstract Zh"
+          },
+          "descriptions_zh": {
+            "type": "string",
+            "title": "Descriptions Zh"
+          },
+          "claims_zh": {
+            "type": "string",
+            "title": "Claims Zh"
+          },
+          "topics": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Topics"
+          }
+        },
+        "type": "object",
+        "title": "PatentDetail"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}
